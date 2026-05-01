@@ -106,4 +106,10 @@ public class TicketServiceTest {
             Visitor visitor10 = new Visitor(-1, false);
             assertThrows(InvalidTicketException.class, () -> ticketService.calculateTicketFee(visitor10));
         }
+
+        //nullのエラーとなる
+        @Test
+        void testNullVisitor(){
+            assertThrows(InvalidTicketException.class,()-> ticketService.calculateTicketFee(null));
+        }
 }

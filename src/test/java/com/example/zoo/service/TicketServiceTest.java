@@ -93,11 +93,24 @@ public class TicketServiceTest {
         assertEquals(900, ticketService.calculateTicketFee(visitor11));
         }
 
-        //16歳の来場者(1200円)
+        //15歳の来場者(1200円)
         @Test
         void test15ageVisitoWeekend(){
             Visitor visitor12 = new Visitor(15, true);
             assertEquals(1200, ticketService.calculateTicketFee(visitor12));
+        }
+
+        //65歳の来場者(800円)
+        @Test
+        void test65ageVisitoWeekend(){
+            Visitor visitor = new Visitor(65, true);
+            assertEquals(800, ticketService.calculateTicketFee(visitor));
+        }
+
+        @Test
+        void test120ageVisitorWeekend(){
+            Visitor visitor = new Visitor(120, true);
+            assertEquals(800, ticketService.calculateTicketFee(visitor));
         }
 
         //-1歳の来場者（不正な年齢）
@@ -111,5 +124,12 @@ public class TicketServiceTest {
         @Test
         void testNullVisitor(){
             assertThrows(InvalidTicketException.class,()-> ticketService.calculateTicketFee(null));
+        }
+
+        //121歳の時にエラーとなる
+        @Test
+        void test121ageVisitor(){
+            Visitor visitor14 = new Visitor(121, false);
+            assertThrows(InvalidTicketException.class,()->ticketService.calculateTicketFee(visitor14));
         }
 }

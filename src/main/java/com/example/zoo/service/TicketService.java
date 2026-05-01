@@ -20,7 +20,7 @@ public class TicketService {
             throw new InvalidTicketException("0以上の整数を入れてください");
         }
 
-        if( age >120 ){
+        if( age > 120 ){
             throw new InvalidTicketException("実際の年齢を入れてください。");
         }
 
